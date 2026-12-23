@@ -128,7 +128,7 @@ export function Verifition({ open, captchaType, onOpenChange, onSuccess }: Verif
             <Slider
               value={sliderValue}
               onValueChange={(val) => {
-                setSliderValue(Array.isArray(val) ? [...val] : [val]);
+                setSliderValue(typeof val === 'number' ? [val] : [...val]);
                 setError('');
               }}
               min={0}
