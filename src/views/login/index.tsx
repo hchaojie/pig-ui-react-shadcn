@@ -141,7 +141,7 @@ export default function LoginPage() {
     }
     setLoading(true);
     try {
-      await loginByMobile(mobile, otpCode);
+      await loginByMobile({ mobile, code: otpCode });
       toast.success('短信登录成功');
       navigate(redirectTarget(), { replace: true });
     } catch (err: any) {
