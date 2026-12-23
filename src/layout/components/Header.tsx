@@ -31,6 +31,7 @@ import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -336,20 +337,22 @@ export function Header({ isMobile, onOpenMobileDrawer, onOpenCommand }: HeaderPr
             </span>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-44">
-            <DropdownMenuLabel>{userInfos.userName || 'admin'}</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => navigate('/home')}>
-              <AppIcon name="ele-HomeFilled" />
-              {t('nav.home')}
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => navigate('/personal')}>
-              <User />
-              {t('nav.personal')}
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setThemeConfig({ isLockScreen: true })}>
-              <Lock />
-              {t('nav.lockScreen')}
-            </DropdownMenuItem>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>{userInfos.userName || 'admin'}</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => navigate('/home')}>
+                <AppIcon name="ele-HomeFilled" />
+                {t('nav.home')}
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => navigate('/personal')}>
+                <User />
+                {t('nav.personal')}
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setThemeConfig({ isLockScreen: true })}>
+                <Lock />
+                {t('nav.lockScreen')}
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem variant="destructive" onClick={() => void handleLogout()}>
               <LogOut />

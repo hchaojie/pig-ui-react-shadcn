@@ -83,6 +83,7 @@ src/
 ## 5. `@base-ui/react` + Tailwind v4 开发特别注意事项
 
 - **禁止混用 Radix `asChild`**：所有触发器组合一律使用 Base UI 的 **`render={<Button ... />}`** 或 `render={(props, state) => ...}`，不引入任何 `@radix-ui/*` 包。
+- **Base UI 分组标签上下文约束**：`@base-ui/react` 中的 `GroupLabel`（如 `DropdownMenuLabel`、`SelectLabel`）必须放在对应的 `Group`（如 `DropdownMenuGroup`、`SelectGroup`）内部，否则运行时会抛出 `Base UI error #31`（缺少 `MenuGroupContext`）。
 - **Base UI 事件签名与 `null` 值处理**：`Select` / `Tabs` 的 `onValueChange` 签名为 `(value, eventDetails)`，`Select` 允许 `null` 值；`Checkbox` / `Switch` 的 `onCheckedChange` 签名为 `(checked, eventDetails)`；这些差异应在 `components/ui/*` 和表单桥接层做好类型收口。
 - **OKLCH 语义令牌 + 预设主题 + 自定义主色**：
   - 业务代码统一使用 Tailwind 语义类（`bg-background`、`bg-card`、`text-foreground`、`text-muted-foreground`、`border-border`、`bg-primary`、`text-primary-foreground`）；
