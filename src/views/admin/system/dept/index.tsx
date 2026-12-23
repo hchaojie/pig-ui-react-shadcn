@@ -189,12 +189,12 @@ export default function DeptManagementPage() {
           <DialogHeader>
             <DialogTitle>{editing ? '编辑部门' : '新增部门'}</DialogTitle>
           </DialogHeader>
-          <div className="space-y-3">
-            <div className="space-y-1">
+          <div className="space-y-4">
+            <div className="space-y-2">
               <Label>部门名称</Label>
               <Input value={name} onChange={(e) => setName(e.target.value)} />
             </div>
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label>排序权重</Label>
               <Input
                 type="number"

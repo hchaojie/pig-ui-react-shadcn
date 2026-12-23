@@ -147,7 +147,7 @@ export function SettingsSheet() {
                   onCheckedChange={() => toggleDarkMode()}
                 />
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label>{t('controls.primaryColor')}</Label>
                 <ColorPicker
                   value={themeConfig.primary}

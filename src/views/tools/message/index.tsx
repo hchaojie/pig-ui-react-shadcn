@@ -110,16 +110,16 @@ export default function MessageCenterPage() {
           <DialogHeader>
             <DialogTitle>发布站内公告</DialogTitle>
           </DialogHeader>
-          <div className="space-y-3">
-            <div className="space-y-1">
+          <div className="space-y-4">
+            <div className="space-y-2">
               <Label>公告标题</Label>
               <Input value={title} onChange={(e) => setTitle(e.target.value)} />
             </div>
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label>公告正文</Label>
               <Textarea value={content} onChange={(e) => setContent(e.target.value)} />
             </div>
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label>附件（可选）</Label>
               <FileUploader value={attachments} onChange={setAttachments} maxFiles={3} />
             </div>

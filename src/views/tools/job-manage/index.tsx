@@ -158,22 +158,22 @@ export default function JobManagePage() {
           <DialogHeader>
             <DialogTitle>新建定时任务</DialogTitle>
           </DialogHeader>
-          <div className="space-y-3">
-            <div className="space-y-1">
+          <div className="space-y-4">
+            <div className="space-y-2">
               <Label>任务名称</Label>
               <Input value={jobName} onChange={(e) => setJobName(e.target.value)} />
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1">
+              <div className="space-y-2">
                 <Label>任务分组</Label>
                 <Input value={jobGroup} onChange={(e) => setJobGroup(e.target.value)} />
               </div>
-              <div className="space-y-1">
+              <div className="space-y-2">
                 <Label>Cron 表达式</Label>
                 <Input value={cronExpression} onChange={(e) => setCronExpression(e.target.value)} />
               </div>
             </div>
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label>执行类全限定名</Label>
               <Input value={className} onChange={(e) => setClassName(e.target.value)} />
             </div>

@@ -317,7 +317,7 @@ export default function LoginPage() {
               )}
 
               <form onSubmit={handlePasswordSubmit} className="space-y-4">
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <Label htmlFor="username" className="text-[13px] font-medium text-foreground">
                     用户名
                   </Label>
@@ -331,7 +331,7 @@ export default function LoginPage() {
                   />
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <Label htmlFor="password" className="text-[13px] font-medium text-foreground">
                       密码
@@ -369,7 +369,7 @@ export default function LoginPage() {
 
                 {/* 后端数学图形验证码（captchaType === 'math' 时展示） */}
                 {isMathCaptcha && (
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <Label htmlFor="math-code" className="text-[13px] font-medium text-foreground">
                       验证码
                     </Label>
@@ -421,8 +421,8 @@ export default function LoginPage() {
 
           {/* 注册模式 */}
           {mode === 'register' && (
-            <form onSubmit={handleRegisterSubmit} className="space-y-3.5">
-              <div className="space-y-1.5">
+            <form onSubmit={handleRegisterSubmit} className="space-y-4">
+              <div className="space-y-2">
                 <Label htmlFor="reg-user">用户名</Label>
                 <Input
                   id="reg-user"
@@ -433,7 +433,7 @@ export default function LoginPage() {
                   required
                 />
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="reg-phone">手机号</Label>
                 <Input
                   id="reg-phone"
@@ -444,7 +444,7 @@ export default function LoginPage() {
                   required
                 />
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="reg-pwd">设置密码</Label>
                 <Input
                   id="reg-pwd"
@@ -465,8 +465,8 @@ export default function LoginPage() {
 
           {/* 修改/重置密码模式 */}
           {mode === 'expire' && (
-            <form onSubmit={handleExpireSubmit} className="space-y-3.5">
-              <div className="space-y-1.5">
+            <form onSubmit={handleExpireSubmit} className="space-y-4">
+              <div className="space-y-2">
                 <Label htmlFor="expire-user">用户名</Label>
                 <Input
                   id="expire-user"
@@ -476,7 +476,7 @@ export default function LoginPage() {
                   required
                 />
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="expire-old">原密码</Label>
                 <Input
                   id="expire-old"
@@ -487,7 +487,7 @@ export default function LoginPage() {
                   required
                 />
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="expire-new">新密码</Label>
                 <Input
                   id="expire-new"

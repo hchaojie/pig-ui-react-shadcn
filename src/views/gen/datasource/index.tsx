@@ -139,16 +139,16 @@ export default function DatasourcePage() {
           <DialogHeader>
             <DialogTitle>新增数据源</DialogTitle>
           </DialogHeader>
-          <div className="space-y-3">
-            <div className="space-y-1">
+          <div className="space-y-4">
+            <div className="space-y-2">
               <Label>名称</Label>
               <Input value={name} onChange={(e) => setName(e.target.value)} />
             </div>
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label>JDBC URL</Label>
               <Input value={url} onChange={(e) => setUrl(e.target.value)} />
             </div>
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label>用户名</Label>
               <Input value={username} onChange={(e) => setUsername(e.target.value)} />
             </div>

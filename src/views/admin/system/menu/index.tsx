@@ -427,14 +427,14 @@ export default function MenuManagementPage() {
           <DialogHeader>
             <DialogTitle>{editing ? '编辑菜单' : '新增菜单'}</DialogTitle>
           </DialogHeader>
-          <form onSubmit={handleSubmit((vals) => void onSubmit(vals))} className="space-y-3.5">
-            <div className="space-y-1">
+          <form onSubmit={handleSubmit((vals) => void onSubmit(vals))} className="space-y-4">
+            <div className="space-y-2">
               <Label>菜单名称</Label>
               <Input {...register('name')} />
               {errors.name && <p className="text-xs text-destructive">{errors.name.message}</p>}
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label>菜单图标</Label>
               <IconSelector
                 value={watch('icon') ?? ''}
@@ -442,17 +442,17 @@ export default function MenuManagementPage() {
               />
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label>路由路径</Label>
               <Input {...register('path')} placeholder="/admin/system/xxx/index" />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1">
+              <div className="space-y-2">
                 <Label>权限标识</Label>
                 <Input {...register('permission')} placeholder="sys_xxx_add" />
               </div>
-              <div className="space-y-1">
+              <div className="space-y-2">
                 <Label>排序权重</Label>
                 <Input type="number" {...register('sortOrder', { valueAsNumber: true })} />
               </div>

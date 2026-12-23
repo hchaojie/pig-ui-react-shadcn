@@ -198,16 +198,16 @@ export default function RoleManagementPage() {
           <DialogHeader>
             <DialogTitle>{editing ? '编辑角色' : '新增角色'}</DialogTitle>
           </DialogHeader>
-          <div className="space-y-3">
-            <div className="space-y-1">
+          <div className="space-y-4">
+            <div className="space-y-2">
               <Label>角色名称</Label>
               <Input value={roleName} onChange={(e) => setRoleName(e.target.value)} />
             </div>
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label>角色标识</Label>
               <Input value={roleCode} onChange={(e) => setRoleCode(e.target.value)} />
             </div>
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label>角色描述</Label>
               <Textarea value={roleDesc} onChange={(e) => setRoleDesc(e.target.value)} />
             </div>

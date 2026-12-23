@@ -44,7 +44,7 @@ export default function PersonalPage() {
             <CardDescription>修改表单后将自动激活多页签脏草稿保护</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>用户名</Label>
               <Input
                 value={nickname}
@@ -54,7 +54,7 @@ export default function PersonalPage() {
                 }}
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>手机号</Label>
               <Input
                 value={phone}

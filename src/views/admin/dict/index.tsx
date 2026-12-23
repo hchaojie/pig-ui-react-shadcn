@@ -210,12 +210,12 @@ export default function DictManagementPage() {
           <DialogHeader>
             <DialogTitle>新增字典项 ({selectedDictKey})</DialogTitle>
           </DialogHeader>
-          <div className="space-y-3">
-            <div className="space-y-1">
+          <div className="space-y-4">
+            <div className="space-y-2">
               <Label>标签名</Label>
               <Input value={itemLabel} onChange={(e) => setItemLabel(e.target.value)} />
             </div>
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label>数据值</Label>
               <Input value={itemValue} onChange={(e) => setItemValue(e.target.value)} />
             </div>

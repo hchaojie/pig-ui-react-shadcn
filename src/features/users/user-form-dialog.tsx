@@ -86,15 +86,15 @@ export function UserFormDialog({
           <DialogDescription>填写用户基础资料与状态信息（支持草稿防丢保护）</DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit((vals) => onSubmit(vals))} className="space-y-3.5">
+        <form onSubmit={handleSubmit((vals) => onSubmit(vals))} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label htmlFor="user-username">用户名</Label>
               <Input id="user-username" {...register('username')} disabled={Boolean(initialUser)} />
               {errors.username && <p className="text-xs text-destructive">{errors.username.message}</p>}
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label htmlFor="user-name">姓名</Label>
               <Input id="user-name" {...register('name')} />
               {errors.name && <p className="text-xs text-destructive">{errors.name.message}</p>}
@@ -102,13 +102,13 @@ export function UserFormDialog({
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label htmlFor="user-phone">手机号</Label>
               <Input id="user-phone" {...register('phone')} />
               {errors.phone && <p className="text-xs text-destructive">{errors.phone.message}</p>}
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label htmlFor="user-email">邮箱</Label>
               <Input id="user-email" {...register('email')} />
               {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
@@ -116,13 +116,13 @@ export function UserFormDialog({
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label htmlFor="user-dept">部门 ID</Label>
               <Input id="user-dept" {...register('deptId')} />
               {errors.deptId && <p className="text-xs text-destructive">{errors.deptId.message}</p>}
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label>账号状态</Label>
               <DictSelect
                 type="lock_flag"
