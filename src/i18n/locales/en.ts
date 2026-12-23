@@ -1,7 +1,7 @@
 export default {
   app: {
-    title: 'PIG ADMIN',
-    subtitle: 'React 19 + shadcn/ui (Base UI) + Tailwind v4 Enterprise Admin',
+    title: 'STELLAR ADMIN',
+    subtitle: 'Simplicity at scale, built for modern teams',
   },
   common: {
     noData: 'No Data',

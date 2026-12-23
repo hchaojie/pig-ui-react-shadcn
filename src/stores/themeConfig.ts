@@ -98,11 +98,11 @@ export const DEFAULT_THEME_CONFIG: ThemeConfig = {
   isCacheTagsView: true,
   isSortableTagsView: true,
   isShareTagsView: false,
-  isFooter: true,
+  isFooter: false,
   isGrayscale: false,
   isInvert: false,
   isWartermark: true,
-  wartermarkText: 'Pig',
+  wartermarkText: 'Stellar',
   quickLinkNum: 12,
   tagsStyle: 'tags-style-five',
   animation: 'slide-right',
@@ -112,8 +112,8 @@ export const DEFAULT_THEME_CONFIG: ThemeConfig = {
   isRequestRoutes: true,
   globalI18n: 'zh-cn',
   globalComponentSize: 'default',
-  globalTitle: 'PIG ADMIN',
-  footerAuthor: 'pig4cloud.com',
+  globalTitle: 'STELLAR ADMIN',
+  footerAuthor: '',
 };
 
 export function syncThemeConfigToDom(config: ThemeConfig): void {

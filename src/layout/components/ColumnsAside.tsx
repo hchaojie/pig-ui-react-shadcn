@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 import { AppIcon } from '@/components/business/AppIcon';
+import { BrandLogo } from '@/components/business/BrandLogo';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { SidebarMenu } from '@/layout/components/SidebarMenu';
 import { findTopLevelParent } from '@/router/routeTransform';
 import { useRoutesListStore } from '@/stores/routesList';
-import { useSiteConfigStore } from '@/stores/siteConfig';
 import { useThemeConfigStore } from '@/stores/themeConfig';
 import { cn } from '@/lib/utils';
 
@@ -18,7 +18,6 @@ export function ColumnsAside() {
   const setColumnsHover = useRoutesListStore((s) => s.setColumnsHover);
   const clearColumnsHover = useRoutesListStore((s) => s.clearColumnsHover);
   const themeConfig = useThemeConfigStore((s) => s.themeConfig);
-  const siteTitle = useSiteConfigStore((s) => s.siteConfig.title);
 
   const activeTop = findTopLevelParent(routesList, location.pathname) ?? routesList[0];
   const displayTop =
@@ -39,8 +38,8 @@ export function ColumnsAside() {
           color: 'var(--next-bg-columnsMenuBarColor)',
         }}
       >
-        <div className="flex h-[50px] items-center justify-center border-b border-white/10 text-xs font-bold">
-          {siteTitle.slice(0, 3)}
+        <div className="flex h-[50px] items-center justify-center border-b border-white/10">
+          <BrandLogo size="sm" />
         </div>
         <ScrollArea className="flex-1">
           <div className="flex flex-col items-center gap-1.5 p-1.5">

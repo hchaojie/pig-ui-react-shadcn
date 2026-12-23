@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router';
+import { BrandLogo } from '@/components/business/BrandLogo';
 import { CheckToken } from '@/components/business/CheckToken';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
@@ -100,9 +101,7 @@ export default function Layout() {
                 themeConfig.isCollapse && 'justify-center px-2'
               )}
             >
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground shadow-xs">
-                P
-              </span>
+              <BrandLogo size="md" />
               {!themeConfig.isCollapse && (
                 <div className="min-w-0">
                   <div className="truncate text-sm font-semibold leading-tight tracking-tight">
@@ -171,11 +170,6 @@ export default function Layout() {
           >
             {showTagsView && <TagsView />}
             <KeepAliveOutlet />
-            {themeConfig.isFooter && !isContentFullscreen && (
-              <footer className="flex h-8 shrink-0 items-center justify-center border-t border-border/60 bg-background/80 px-4 text-xs text-muted-foreground">
-                {themeConfig.footerAuthor}
-              </footer>
-            )}
           </main>
         </div>
       </div>

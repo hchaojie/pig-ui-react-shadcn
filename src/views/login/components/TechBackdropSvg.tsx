@@ -10,12 +10,12 @@ interface TwinkleStar {
 }
 
 const TWINKLE_STARS: readonly TwinkleStar[] = [
-  { x: 176, y: 218, size: 15, delay: '0s', duration: '3.2s', tone: 'outer' },
-  { x: 632, y: 248, size: 19, delay: '1.1s', duration: '3.8s', tone: 'primary' },
-  { x: 148, y: 586, size: 12, delay: '0.6s', duration: '2.9s', tone: 'inner' },
-  { x: 658, y: 634, size: 16, delay: '1.8s', duration: '3.5s', tone: 'outer' },
-  { x: 264, y: 726, size: 11, delay: '2.3s', duration: '4.1s', tone: 'primary' },
-  { x: 542, y: 164, size: 10, delay: '1.5s', duration: '3.0s', tone: 'inner' },
+  { x: 220, y: 270, size: 12, delay: '0s', duration: '3.2s', tone: 'outer' },
+  { x: 586, y: 295, size: 15, delay: '1.1s', duration: '3.8s', tone: 'primary' },
+  { x: 196, y: 558, size: 10, delay: '0.6s', duration: '2.9s', tone: 'inner' },
+  { x: 604, y: 590, size: 13, delay: '1.8s', duration: '3.5s', tone: 'outer' },
+  { x: 288, y: 662, size: 9, delay: '2.3s', duration: '4.1s', tone: 'primary' },
+  { x: 518, y: 218, size: 8, delay: '1.5s', duration: '3.0s', tone: 'inner' },
 ];
 
 function fourPointStarPath(r: number, k = 0.16): string {
@@ -42,20 +42,20 @@ export function TechBackdropSvg({ className }: { className?: string }) {
         <style>{`
           @keyframes pig-star-twinkle {
             0%, 100% {
-              opacity: 0.22;
+              opacity: 0.2;
               transform: scale(0.8);
             }
             50% {
-              opacity: 0.95;
-              transform: scale(1.14);
+              opacity: 0.9;
+              transform: scale(1.12);
             }
           }
           @keyframes pig-star-breathe {
             0%, 100% {
-              opacity: 0.92;
+              opacity: 0.86;
             }
             50% {
-              opacity: 1;
+              opacity: 0.96;
             }
           }
           .pig-twinkle-star {
@@ -74,9 +74,9 @@ export function TechBackdropSvg({ className }: { className?: string }) {
           }
         `}</style>
 
-        <radialGradient id="star-ambient-glow" cx="50%" cy="50%" r="48%">
-          <stop offset="0%" stopColor="#91A0B5" stopOpacity="0.1" />
-          <stop offset="65%" stopColor="#C5D0DF" stopOpacity="0.03" />
+        <radialGradient id="star-ambient-glow" cx="50%" cy="48%" r="40%">
+          <stop offset="0%" stopColor="#91A0B5" stopOpacity="0.08" />
+          <stop offset="65%" stopColor="#C5D0DF" stopOpacity="0.02" />
           <stop offset="100%" stopColor="#C5D0DF" stopOpacity="0" />
         </radialGradient>
       </defs>
@@ -84,17 +84,17 @@ export function TechBackdropSvg({ className }: { className?: string }) {
       {/* 极淡中心氛围柔光 */}
       <rect width="800" height="900" fill="url(#star-ambient-glow)" />
 
-      {/* 主体双层嵌套镂空四角星（evenodd 精确矢量还原，跨浏览器零尖角偏移） */}
-      <g transform="translate(400 455)" className="pig-hero-star">
+      {/* 主体双层嵌套镂空四角星（缩放约 40%，克制留白不干扰登录焦点） */}
+      <g transform="translate(400 440)" className="pig-hero-star">
         <path
-          d={hollowStarRingPath(234, 0.21, 200, 0.17)}
+          d={hollowStarRingPath(138, 0.21, 118, 0.17)}
           fillRule="evenodd"
-          className="fill-[#91A0B5] dark:fill-slate-400/55"
+          className="fill-[#91A0B5]/85 dark:fill-slate-400/50"
         />
         <path
-          d={hollowStarRingPath(160, 0.18, 130, 0.14)}
+          d={hollowStarRingPath(94, 0.18, 76, 0.14)}
           fillRule="evenodd"
-          className="fill-[#C5D0DF] dark:fill-slate-500/35"
+          className="fill-[#C5D0DF]/85 dark:fill-slate-500/32"
         />
       </g>
 
@@ -102,10 +102,10 @@ export function TechBackdropSvg({ className }: { className?: string }) {
       {TWINKLE_STARS.map((star, idx) => {
         const fillClass =
           star.tone === 'primary'
-            ? 'fill-primary/70'
+            ? 'fill-primary/65'
             : star.tone === 'outer'
-              ? 'fill-[#91A0B5] dark:fill-slate-300/70'
-              : 'fill-[#C5D0DF] dark:fill-slate-400/55';
+              ? 'fill-[#91A0B5]/80 dark:fill-slate-300/65'
+              : 'fill-[#C5D0DF]/85 dark:fill-slate-400/50';
 
         return (
           <g key={idx} transform={`translate(${star.x} ${star.y})`}>

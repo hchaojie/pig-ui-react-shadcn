@@ -47,8 +47,8 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   darkModeEnable: true,
   antiDebugEnable: false,
   antiDebugKey: 'pig',
-  title: 'PIG ADMIN',
-  footer: 'pig4cloud.com',
+  title: 'STELLAR ADMIN',
+  footer: '',
   privacyTip: '',
   logo: '',
 };
@@ -62,12 +62,18 @@ interface SiteConfigStore {
 export const useSiteConfigStore = create<SiteConfigStore>((set) => ({
   siteConfig: { ...DEFAULT_SITE_CONFIG },
   setSiteConfig: (config) =>
-    set(() => ({
-      siteConfig: {
-        ...DEFAULT_SITE_CONFIG,
-        ...config,
-        passwordRule: config?.passwordRule || DEFAULT_SITE_CONFIG.passwordRule,
-      },
-    })),
+    set(() => {
+      const rawTitle = config?.title?.trim();
+      const resolvedTitle =
+        !rawTitle || /^pig(\s+admin)?$/i.test(rawTitle) ? DEFAULT_SITE_CONFIG.title : rawTitle;
+      return {
+        siteConfig: {
+          ...DEFAULT_SITE_CONFIG,
+          ...config,
+          title: resolvedTitle,
+          passwordRule: config?.passwordRule || DEFAULT_SITE_CONFIG.passwordRule,
+        },
+      };
+    }),
   resetSiteConfig: () => set({ siteConfig: { ...DEFAULT_SITE_CONFIG } }),
 }));

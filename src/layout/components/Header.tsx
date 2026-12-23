@@ -18,6 +18,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 import { AppIcon } from '@/components/business/AppIcon';
+import { BrandLogo } from '@/components/business/BrandLogo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -150,9 +151,7 @@ export function Header({ isMobile, inset = false, onOpenMobileDrawer, onOpenComm
             onClick={() => navigate('/home')}
             className="mr-2 flex shrink-0 items-center gap-2 text-sm font-bold tracking-tight"
           >
-            <span className="flex size-6 items-center justify-center rounded-md bg-primary text-xs text-primary-foreground">
-              P
-            </span>
+            <BrandLogo size="sm" />
             <span className="hidden sm:inline">{siteConfig.title || t('app.title')}</span>
           </button>
         )}

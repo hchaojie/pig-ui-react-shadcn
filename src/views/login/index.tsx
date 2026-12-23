@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { registerUser, resetExpiredPassword } from '@/api/admin/register';
 import { LoginErrorEnum, SocialLoginEnum } from '@/api/login';
 import { getMathCaptchaImageUrl } from '@/api/login/captcha';
+import { BrandLogo } from '@/components/business/BrandLogo';
 import { StrengthMeter } from '@/components/business/StrengthMeter';
 import { Verifition } from '@/components/business/Verifition';
 import { Button } from '@/components/ui/button';
@@ -217,18 +218,21 @@ export default function LoginPage() {
     toast.info(`已发起 ${label} (${provider}) 第三方 OAuth2 授权登录`);
   };
 
-  const appTitle = siteConfig.title || 'PIG ADMIN';
+  const appTitle = siteConfig.title || 'STELLAR ADMIN';
 
   return (
     <div className="grid min-h-screen bg-sidebar lg:grid-cols-2">
-      {/* 左侧科技感 SVG 视觉区：仅保留 Logo + PIG ADMIN，无其它多余文字 */}
-      <div className="relative hidden overflow-hidden border-r border-border/60 bg-background lg:flex">
+      {/* 左侧星辰视觉区：顶部 Logo + STELLAR ADMIN，居中缩放双层四角星，底部极简 Slogan */}
+      <div className="relative hidden flex-col justify-between overflow-hidden border-r border-border/60 bg-background lg:flex">
         <TechBackdropSvg className="pointer-events-none absolute inset-0 size-full text-foreground" />
         <div className="relative z-10 flex items-center gap-2.5 self-start p-8">
-          <div className="flex size-9 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground shadow-sm">
-            P
-          </div>
+          <BrandLogo size="lg" />
           <span className="text-base font-bold tracking-tight text-foreground">{appTitle}</span>
+        </div>
+        <div className="relative z-10 px-8 pb-8 text-center">
+          <p className="text-sm tracking-wide text-muted-foreground/85">
+            以简驭繁，为现代团队打造的企业级管理平台
+          </p>
         </div>
       </div>
 
@@ -270,7 +274,7 @@ export default function LoginPage() {
               {mode === 'expire' && '修改密码'}
             </h1>
             <p className="mt-1.5 text-sm text-muted-foreground">
-              {mode === 'login' && '以简驭繁，为现代团队打造的企业级管理平台'}
+              {mode === 'login' && '欢迎回来，请登录您的账号'}
               {mode === 'register' && '填写下方信息创建您的账号'}
               {mode === 'expire' && '请验证原密码并设置新密码'}
             </p>

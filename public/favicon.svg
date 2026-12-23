@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#2E5CF6" />
+  <path
+    d="M32 10 Q36.6 27.4 54 32 Q36.6 36.6 32 54 Q27.4 36.6 10 32 Q27.4 27.4 32 10 Z M32 18.2 Q35 29 45.8 32 Q35 35 32 45.8 Q29 35 18.2 32 Q29 29 32 18.2 Z"
+    fill="#FFFFFF"
+    fill-rule="evenodd"
+  />
+  <path
+    d="M32 23.2 Q34.1 29.9 40.8 32 Q34.1 34.1 32 40.8 Q29.9 34.1 23.2 32 Q29.9 29.9 32 23.2 Z"
+    fill="#FFFFFF"
+    fill-opacity="0.55"
+  />
+</svg>
