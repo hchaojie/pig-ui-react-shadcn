@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Eye, EyeOff, Globe, Moon, Play, Sun } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { registerUser, resetExpiredPassword } from '@/api/admin/register';
 import { LoginErrorEnum, SocialLoginEnum } from '@/api/login';
+import { getMathCaptchaImageUrl } from '@/api/login/captcha';
 import { StrengthMeter } from '@/components/business/StrengthMeter';
 import { Verifition } from '@/components/business/Verifition';
 import { Button } from '@/components/ui/button';
@@ -70,6 +71,29 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [captchaOpen, setCaptchaOpen] = useState(false);
 
+  // 后端数学图形验证码状态（captchaType === 'math'）
+  const [mathCode, setMathCode] = useState('');
+  const [mathRandomStr, setMathRandomStr] = useState('');
+  const [mathImgSrc, setMathImgSrc] = useState('');
+
+  const captchaType = String(siteConfig.captchaType || CaptchaType.ClickWord);
+  const isMathCaptcha = captchaType === CaptchaType.Math;
+  const isBehavioralCaptcha =
+    Boolean(captchaType) && captchaType !== CaptchaType.None && captchaType !== CaptchaType.Math;
+
+  const refreshMathCaptcha = useCallback(() => {
+    const nextStr = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    setMathRandomStr(nextStr);
+    setMathCode('');
+    setMathImgSrc(getMathCaptchaImageUrl(nextStr));
+  }, []);
+
+  useEffect(() => {
+    if (isMathCaptcha) {
+      refreshMathCaptcha();
+    }
+  }, [isMathCaptcha, refreshMathCaptcha]);
+
   // 注册状态
   const [regUsername, setRegUsername] = useState('');
   const [regPhone, setRegPhone] = useState('');
@@ -96,12 +120,18 @@ export default function LoginPage() {
       toast.success('登录成功');
       navigate(redirectTarget(), { replace: true });
     } catch (err: any) {
-      if (err?.error === LoginErrorEnum.CREDENTIALS_EXPIRED) {
+      if (
+        err?.data === LoginErrorEnum.CREDENTIALS_EXPIRED ||
+        err?.error === LoginErrorEnum.CREDENTIALS_EXPIRED
+      ) {
         toast.warning('密码已过期，请修改密码后重新登录');
         setExpireOldPwd(password);
         setMode('expire');
       } else {
         toast.error(err?.msg || '登录失败，可使用下方离线演示模式体验');
+      }
+      if (isMathCaptcha) {
+        refreshMathCaptcha();
       }
     } finally {
       setLoading(false);
@@ -110,19 +140,26 @@ export default function LoginPage() {
 
   const handlePasswordSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (siteConfig.captchaType && siteConfig.captchaType !== CaptchaType.None) {
+    if (isBehavioralCaptcha) {
       setCaptchaOpen(true);
+      return;
+    }
+    if (isMathCaptcha) {
+      if (!mathCode.trim()) {
+        toast.error('请输入图形验证码');
+        return;
+      }
+      void executePasswordLogin({ code: mathCode.trim(), randomStr: mathRandomStr });
       return;
     }
     void executePasswordLogin();
   };
 
-  const handleCaptchaSuccess = async (payload: {
-    captchaVerification: string;
-    code: string;
-    randomStr: string;
-  }) => {
-    await executePasswordLogin({ code: payload.code, randomStr: payload.randomStr });
+  const handleCaptchaSuccess = async (payload: { captchaVerification: string }) => {
+    await executePasswordLogin({
+      code: payload.captchaVerification,
+      randomStr: captchaType,
+    });
   };
 
   const handleRegisterSubmit = async (e: FormEvent) => {
@@ -326,6 +363,35 @@ export default function LoginPage() {
                   </div>
                 </div>
 
+                {/* 后端数学图形验证码（captchaType === 'math' 时展示） */}
+                {isMathCaptcha && (
+                  <div className="space-y-1.5">
+                    <Label htmlFor="math-code" className="text-[13px] font-medium text-foreground">
+                      验证码
+                    </Label>
+                    <div className="flex items-center gap-2.5">
+                      <Input
+                        id="math-code"
+                        maxLength={4}
+                        value={mathCode}
+                        onChange={(e) => setMathCode(e.target.value)}
+                        placeholder="请输入验证码"
+                        className="h-9 flex-1 rounded-lg bg-primary/5 dark:bg-input/30"
+                        required
+                      />
+                      {mathImgSrc && (
+                        <img
+                          src={mathImgSrc}
+                          alt="验证码"
+                          onClick={refreshMathCaptcha}
+                          title="点击刷新验证码"
+                          className="h-9 w-[112px] shrink-0 cursor-pointer rounded-lg border border-border object-cover"
+                        />
+                      )}
+                    </div>
+                  </div>
+                )}
+
                 <div className="space-y-2.5 pt-1">
                   <LoadingButton
                     type="submit"
@@ -466,12 +532,14 @@ export default function LoginPage() {
         )}
       </div>
 
-        <Verifition
-          open={captchaOpen}
-          captchaType={String(siteConfig.captchaType || CaptchaType.ClickWord)}
-          onOpenChange={setCaptchaOpen}
-          onSuccess={(payload) => void handleCaptchaSuccess(payload)}
-        />
+        {isBehavioralCaptcha && (
+          <Verifition
+            open={captchaOpen}
+            captchaType={captchaType}
+            onOpenChange={setCaptchaOpen}
+            onSuccess={(payload) => void handleCaptchaSuccess(payload)}
+          />
+        )}
       </div>
     </div>
   );
