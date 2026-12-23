@@ -24,8 +24,11 @@ describe('Base UI DropdownMenuGroup context regression tests', () => {
       </MemoryRouter>
     );
 
-    const userTrigger = screen.getByRole('button', { name: /admin/i });
-    fireEvent.click(userTrigger);
+    const userTrigger = screen
+      .getAllByRole('button', { name: /admin/i })
+      .find((btn) => btn.getAttribute('aria-haspopup') === 'menu');
+    expect(userTrigger).toBeDefined();
+    fireEvent.click(userTrigger!);
 
     await waitFor(() => {
       expect(screen.getByText('个人中心')).toBeInTheDocument();
