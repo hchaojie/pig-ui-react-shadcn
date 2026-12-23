@@ -23,6 +23,10 @@ describe('Menu icon resolution & IconSelector', () => {
     fireEvent.click(screen.getByRole('button', { name: /首页/ }));
 
     const searchInput = await screen.findByPlaceholderText(/搜索中文名或 ele-\*/);
+    const tabsRoot = document.querySelector('[data-slot="tabs"]');
+    expect(tabsRoot?.getAttribute('data-orientation')).toBe('horizontal');
+    expect(tabsRoot?.className).toContain('flex-col');
+
     fireEvent.change(searchInput, { target: { value: '数据源' } });
 
     const dbBtn = await screen.findByRole('button', { name: /数据源 ele-Coin/ });

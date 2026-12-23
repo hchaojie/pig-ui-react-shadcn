@@ -83,8 +83,8 @@ export function IconSelector({
           </span>
         </PopoverTrigger>
 
-        <PopoverContent align="start" className="w-[340px] p-3">
-          <div className="space-y-2.5">
+        <PopoverContent align="start" sideOffset={6} className="w-[360px] p-3">
+          <div className="flex flex-col gap-2.5">
             <div className="relative">
               <Search className="pointer-events-none absolute top-2 left-2.5 size-4 text-muted-foreground" />
               <Input
@@ -98,8 +98,9 @@ export function IconSelector({
             <Tabs
               value={activeTab}
               onValueChange={(v) => setActiveTab(v as 'all' | IconCategory)}
+              className="flex flex-col gap-2"
             >
-              <TabsList className="grid w-full grid-cols-5">
+              <TabsList className="grid h-8 w-full grid-cols-5">
                 {CATEGORY_TABS.map((tab) => (
                   <TabsTrigger key={tab.value} value={tab.value} className="px-1 text-xs">
                     {tab.label}
@@ -107,9 +108,9 @@ export function IconSelector({
                 ))}
               </TabsList>
 
-              <TabsContent value={activeTab} className="mt-2">
+              <TabsContent value={activeTab} className="mt-0 w-full">
                 {filtered.length > 0 ? (
-                  <div className="grid max-h-56 grid-cols-6 gap-1.5 overflow-y-auto pr-0.5">
+                  <div className="grid max-h-56 grid-cols-6 gap-2 overflow-x-hidden overflow-y-auto p-0.5">
                     {filtered.map((item) => {
                       const Icon = item.icon;
                       const isSelected = value === item.name;
@@ -124,13 +125,13 @@ export function IconSelector({
                             setOpen(false);
                           }}
                           className={cn(
-                            'flex h-10 flex-col items-center justify-center rounded-md border text-foreground/80 transition-colors hover:border-primary/50 hover:bg-accent hover:text-primary',
+                            'flex h-10 w-full items-center justify-center rounded-md border text-foreground/80 transition-colors hover:border-primary/50 hover:bg-accent hover:text-primary',
                             isSelected
                               ? 'border-primary bg-primary/12 text-primary'
                               : 'border-border/70 bg-background'
                           )}
                         >
-                          <Icon className="size-4" />
+                          <Icon className="size-4 shrink-0" />
                         </button>
                       );
                     })}
@@ -140,6 +141,13 @@ export function IconSelector({
                 )}
               </TabsContent>
             </Tabs>
+
+            <div className="flex items-center justify-between border-t border-border/60 pt-2 text-[11px] text-muted-foreground">
+              <span>共 {filtered.length} 个图标</span>
+              <span className="max-w-[210px] truncate font-mono">
+                {selectedMeta ? `${selectedMeta.label} · ${selectedMeta.name}` : value || '未选择'}
+              </span>
+            </div>
           </div>
         </PopoverContent>
       </Popover>
