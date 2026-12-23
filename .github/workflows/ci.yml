@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Typecheck, Lint, Test & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check package.json
+        id: check_pkg
+        run: |
+          if [ -f package.json ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        if: steps.check_pkg.outputs.exists == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        if: steps.check_pkg.outputs.exists == 'true'
+        run: npm install --no-audit --no-fund
+
+      - name: Typecheck
+        if: steps.check_pkg.outputs.exists == 'true'
+        run: npm run typecheck
+
+      - name: Lint
+        if: steps.check_pkg.outputs.exists == 'true'
+        run: npm run lint
+
+      - name: Unit & Component Tests
+        if: steps.check_pkg.outputs.exists == 'true'
+        run: npm run test
+
+      - name: Production Build
+        if: steps.check_pkg.outputs.exists == 'true'
+        run: npm run build
