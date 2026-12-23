@@ -270,7 +270,7 @@ export default function LoginPage() {
               {mode === 'expire' && '修改密码'}
             </h1>
             <p className="mt-1.5 text-sm text-muted-foreground">
-              {mode === 'login' && '欢迎回来！请登录以继续'}
+              {mode === 'login' && '以简驭繁，为现代团队打造的企业级管理平台'}
               {mode === 'register' && '填写下方信息创建您的账号'}
               {mode === 'expire' && '请验证原密码并设置新密码'}
             </p>
