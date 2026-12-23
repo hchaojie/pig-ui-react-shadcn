@@ -56,8 +56,8 @@ export function SidebarMenu({ routes, collapsed = false, onNavigate }: SidebarMe
                     type="button"
                     onClick={() => firstTarget && handleSelect(firstTarget)}
                     className={cn(
-                      'flex h-10 w-full items-center justify-center rounded-lg text-sm transition-colors hover:bg-accent hover:text-accent-foreground',
-                      isAncestorActive && 'bg-accent text-accent-foreground'
+                      'flex h-9 w-full items-center justify-center rounded-lg text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground',
+                      isAncestorActive && 'bg-sidebar-accent text-sidebar-accent-foreground'
                     )}
                   />
                 }
@@ -74,21 +74,35 @@ export function SidebarMenu({ routes, collapsed = false, onNavigate }: SidebarMe
             <button
               type="button"
               onClick={() => toggleGroup(node.path)}
-              style={{ paddingLeft: `${depth * 12 + 12}px` }}
               className={cn(
-                'flex h-9 w-full items-center gap-2.5 rounded-lg pr-3 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground',
-                isAncestorActive && 'text-foreground'
+                'flex w-full items-center gap-2.5 rounded-lg px-2.5 text-left transition-colors hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground',
+                depth === 0 ? 'h-9 text-sm font-medium' : 'h-8 text-[13px] font-medium',
+                isAncestorActive ? 'text-sidebar-foreground' : 'text-sidebar-foreground/75'
               )}
             >
-              <AppIcon name={node.meta.icon} />
+              <AppIcon
+                name={node.meta.icon}
+                className={cn(
+                  'size-4 shrink-0',
+                  isAncestorActive ? 'text-sidebar-foreground' : 'text-sidebar-foreground/65'
+                )}
+              />
               <span className="flex-1 truncate">{title}</span>
               {isExpanded ? (
-                <ChevronDown className="size-3.5 shrink-0 opacity-70" />
+                <ChevronDown className="size-3.5 shrink-0 opacity-60 transition-transform" />
               ) : (
-                <ChevronRight className="size-3.5 shrink-0 opacity-70" />
+                <ChevronRight className="size-3.5 shrink-0 opacity-60 transition-transform" />
               )}
             </button>
-            {isExpanded && <div className="space-y-0.5">{renderNodes(node.children!, depth + 1)}</div>}
+
+            {isExpanded && (
+              <div
+                data-slot="sidebar-menu-sub"
+                className="ml-[17px] flex min-w-0 flex-col gap-0.5 border-l border-sidebar-border py-0.5 pl-2.5"
+              >
+                {renderNodes(node.children!, depth + 1)}
+              </div>
+            )}
           </div>
         );
       }
@@ -102,8 +116,8 @@ export function SidebarMenu({ routes, collapsed = false, onNavigate }: SidebarMe
                   type="button"
                   onClick={() => handleSelect(node)}
                   className={cn(
-                    'flex h-10 w-full items-center justify-center rounded-lg transition-colors hover:bg-accent hover:text-accent-foreground',
-                    isActive && 'bg-primary/12 text-primary'
+                    'flex h-9 w-full items-center justify-center rounded-lg text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground',
+                    isActive && 'bg-sidebar-accent text-sidebar-accent-foreground'
                   )}
                 />
               }
@@ -120,19 +134,31 @@ export function SidebarMenu({ routes, collapsed = false, onNavigate }: SidebarMe
           key={node.path}
           type="button"
           onClick={() => handleSelect(node)}
-          style={{ paddingLeft: `${depth * 12 + 12}px` }}
           className={cn(
-            'flex h-9 w-full items-center gap-2.5 rounded-lg pr-3 text-left text-sm transition-colors hover:bg-muted/70 hover:text-foreground',
+            'flex w-full items-center gap-2.5 rounded-lg px-2.5 text-left transition-colors',
+            depth === 0 ? 'h-9 text-sm' : 'h-8 text-[13px]',
             isActive
-              ? 'bg-primary/12 font-medium text-primary'
-              : 'text-muted-foreground'
+              ? 'bg-sidebar-accent font-medium text-sidebar-accent-foreground'
+              : 'text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground'
           )}
         >
-          <AppIcon name={node.meta.icon} />
+          {depth === 0 && (
+            <AppIcon
+              name={node.meta.icon}
+              className={cn(
+                'size-4 shrink-0',
+                isActive ? 'text-sidebar-accent-foreground' : 'text-sidebar-foreground/65'
+              )}
+            />
+          )}
           <span className="truncate">{title}</span>
         </button>
       );
     });
 
-  return <nav className="space-y-1 p-2">{renderNodes(routes)}</nav>;
+  return (
+    <nav data-slot="sidebar-menu" className="space-y-1 px-2.5 py-2">
+      {renderNodes(routes)}
+    </nav>
+  );
 }

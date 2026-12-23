@@ -58,9 +58,13 @@ export function applyPrimaryColorTokens(primary: string, overrideShadcnPrimary =
   if (overrideShadcnPrimary) {
     root.setProperty('--primary', primary);
     root.setProperty('--ring', primary);
+    root.setProperty('--sidebar-accent', `color-mix(in oklch, ${primary} 14%, transparent)`);
+    root.setProperty('--sidebar-accent-foreground', primary);
   } else {
     root.removeProperty('--primary');
     root.removeProperty('--ring');
+    root.removeProperty('--sidebar-accent');
+    root.removeProperty('--sidebar-accent-foreground');
   }
 }
 

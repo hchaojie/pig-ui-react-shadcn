@@ -73,25 +73,46 @@ export default function Layout() {
 
   const showTagsView = themeConfig.isTagsview && !hideClassicHomeChrome;
 
+  // Defaults / Columns 采用 shadcn Inset 悬浮卡片结构（Header + Main 整体悬浮于 bg-sidebar 画布上）
+  const isInsetShell =
+    !isMobile &&
+    !isContentFullscreen &&
+    (themeConfig.layout === 'defaults' || themeConfig.layout === 'columns');
+
   return (
     <div
       data-layout={themeConfig.layout}
-      className="flex h-screen w-screen overflow-hidden bg-background text-foreground"
+      className="flex h-screen w-screen overflow-hidden bg-sidebar text-foreground"
     >
-      {/* Defaults 布局：侧边栏通顶 */}
+      {/* Defaults 布局：无硬分割线的通顶侧边栏，背景与外层画布完全一致 */}
       {showLeftSidebar && themeConfig.layout === 'defaults' && (
         <aside
+          data-slot="app-sidebar"
           className={cn(
-            'flex h-full shrink-0 flex-col border-r border-border bg-card transition-[width] duration-200',
-            themeConfig.isCollapse ? 'w-16' : 'w-56'
+            'flex h-full shrink-0 flex-col bg-sidebar text-sidebar-foreground transition-[width] duration-200',
+            themeConfig.isCollapse ? 'w-16' : 'w-60'
           )}
         >
           {themeConfig.isShowLogo && (
-            <div className="flex h-[50px] items-center justify-center gap-2 border-b border-border px-3 font-bold">
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary text-xs text-primary-foreground">
+            <div
+              className={cn(
+                'flex h-14 items-center gap-2.5 px-4 pt-1',
+                themeConfig.isCollapse && 'justify-center px-2'
+              )}
+            >
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground shadow-xs">
                 P
               </span>
-              {!themeConfig.isCollapse && <span className="truncate text-sm">{siteTitle}</span>}
+              {!themeConfig.isCollapse && (
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-semibold leading-tight tracking-tight">
+                    {siteTitle}
+                  </div>
+                  <div className="truncate text-[11px] text-muted-foreground">
+                    Enterprise RBAC
+                  </div>
+                </div>
+              )}
             </div>
           )}
           <ScrollArea className="flex-1">
@@ -103,23 +124,33 @@ export default function Layout() {
       {/* Columns 分栏布局 */}
       {showColumnsAside && <ColumnsAside />}
 
-      {/* 右侧主框架 */}
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+      {/* 右侧主框架（Defaults/Columns 下呈现为带 margin、圆角与阴影的悬浮主卡片） */}
+      <div
+        data-slot="sidebar-inset"
+        className={cn(
+          'flex min-w-0 flex-1 flex-col overflow-hidden',
+          isInsetShell
+            ? 'm-2 ml-0 rounded-xl border border-border/70 bg-background shadow-sm'
+            : 'bg-sidebar'
+        )}
+      >
         {!isContentFullscreen && (
           <Header
             isMobile={isMobile}
+            inset={isInsetShell}
             onOpenMobileDrawer={() => setMobileDrawerOpen(true)}
             onOpenCommand={() => setCommandOpen(true)}
           />
         )}
 
         <div className="flex min-h-0 flex-1 overflow-hidden">
-          {/* Classic 布局：Header 下方左侧边栏 */}
+          {/* Classic 布局：Header 下方左侧边栏（背景与页面画布一致） */}
           {showLeftSidebar && themeConfig.layout === 'classic' && (
             <aside
+              data-slot="app-sidebar"
               className={cn(
-                'flex h-full shrink-0 flex-col border-r border-border bg-card transition-[width] duration-200',
-                themeConfig.isCollapse ? 'w-16' : 'w-56'
+                'flex h-full shrink-0 flex-col bg-sidebar text-sidebar-foreground transition-[width] duration-200',
+                themeConfig.isCollapse ? 'w-16' : 'w-60'
               )}
             >
               <ScrollArea className="flex-1">
@@ -129,11 +160,19 @@ export default function Layout() {
           )}
 
           {/* 工作区主内容列 */}
-          <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+          <main
+            className={cn(
+              'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden',
+              !isInsetShell &&
+                !isContentFullscreen &&
+                'bg-background md:m-2 md:rounded-xl md:border md:border-border/70 md:shadow-sm',
+              !isInsetShell && showLeftSidebar && 'md:ml-0'
+            )}
+          >
             {showTagsView && <TagsView />}
             <KeepAliveOutlet />
             {themeConfig.isFooter && !isContentFullscreen && (
-              <footer className="flex h-8 shrink-0 items-center justify-center border-t border-border bg-card/50 px-4 text-xs text-muted-foreground">
+              <footer className="flex h-8 shrink-0 items-center justify-center border-t border-border/60 bg-background/80 px-4 text-xs text-muted-foreground">
                 {themeConfig.footerAuthor}
               </footer>
             )}
@@ -143,8 +182,8 @@ export default function Layout() {
 
       {/* 移动端 <1000px 抽屉菜单 */}
       <Sheet open={mobileDrawerOpen} onOpenChange={setMobileDrawerOpen}>
-        <SheetContent side="left" className="w-64 gap-0 p-0">
-          <SheetHeader className="border-b px-4 py-3">
+        <SheetContent side="left" className="w-64 gap-0 bg-sidebar p-0 text-sidebar-foreground">
+          <SheetHeader className="px-4 py-3">
             <SheetTitle>{siteTitle}</SheetTitle>
           </SheetHeader>
           <ScrollArea className="flex-1">

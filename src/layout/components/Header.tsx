@@ -38,6 +38,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from '@/components/ui/popover';
+import { Separator } from '@/components/ui/separator';
 import i18n from '@/i18n';
 import { buildBreadcrumbTrail, findTopLevelParent } from '@/router/routeTransform';
 import { useMsgStore } from '@/stores/msg';
@@ -50,11 +51,12 @@ import { cn } from '@/lib/utils';
 
 export interface HeaderProps {
   isMobile: boolean;
+  inset?: boolean;
   onOpenMobileDrawer: () => void;
   onOpenCommand: () => void;
 }
 
-export function Header({ isMobile, onOpenMobileDrawer, onOpenCommand }: HeaderProps) {
+export function Header({ isMobile, inset = false, onOpenMobileDrawer, onOpenCommand }: HeaderProps) {
   const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
@@ -112,7 +114,12 @@ export function Header({ isMobile, onOpenMobileDrawer, onOpenCommand }: HeaderPr
   return (
     <header
       data-slot="app-header"
-      className="flex h-[50px] shrink-0 items-center justify-between gap-2 border-b border-border bg-card px-3 text-foreground"
+      className={cn(
+        'flex h-[52px] shrink-0 items-center justify-between gap-2 px-4 text-foreground',
+        inset
+          ? 'border-b border-border/60 bg-background/95'
+          : 'bg-sidebar'
+      )}
     >
       {/* 左侧区域：品牌 / 折叠按钮 / 面包屑 / 横向或经典一级导航 */}
       <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -206,18 +213,21 @@ export function Header({ isMobile, onOpenMobileDrawer, onOpenCommand }: HeaderPr
 
         {/* 面包屑 */}
         {!isMobile && !isClassicSplit && !isTransverse && themeConfig.isBreadcrumb && (
-          <Breadcrumb className="ml-1 hidden md:block">
-            <BreadcrumbList>
-              {breadcrumbTrail.map((item, idx) => (
-                <BreadcrumbItem key={item.path}>
-                  {idx > 0 && <BreadcrumbSeparator />}
-                  <BreadcrumbPage className={idx < breadcrumbTrail.length - 1 ? 'font-normal text-muted-foreground' : ''}>
-                    {t(item.meta.title || item.name)}
-                  </BreadcrumbPage>
-                </BreadcrumbItem>
-              ))}
-            </BreadcrumbList>
-          </Breadcrumb>
+          <>
+            <Separator orientation="vertical" className="mx-1 hidden h-4 md:block" />
+            <Breadcrumb className="hidden md:block">
+              <BreadcrumbList>
+                {breadcrumbTrail.map((item, idx) => (
+                  <BreadcrumbItem key={item.path}>
+                    {idx > 0 && <BreadcrumbSeparator />}
+                    <BreadcrumbPage className={idx < breadcrumbTrail.length - 1 ? 'font-normal text-muted-foreground' : ''}>
+                      {t(item.meta.title || item.name)}
+                    </BreadcrumbPage>
+                  </BreadcrumbItem>
+                ))}
+              </BreadcrumbList>
+            </Breadcrumb>
+          </>
         )}
       </div>
 

@@ -74,16 +74,16 @@ export function ColumnsAside() {
         </ScrollArea>
       </aside>
 
-      {/* 二级侧边栏（无子节点时平滑收起至 1px） */}
+      {/* 二级侧边栏（无子节点时平滑收起至 1px，背景与画布一致） */}
       <aside
         className={cn(
-          'flex h-full flex-col overflow-hidden border-r border-border bg-card transition-[width] duration-200',
+          'flex h-full flex-col overflow-hidden bg-sidebar text-sidebar-foreground transition-[width] duration-200',
           hasSecondary ? 'w-52' : 'w-px'
         )}
       >
         {hasSecondary && (
           <>
-            <div className="flex h-[50px] items-center border-b border-border px-4 text-sm font-semibold">
+            <div className="flex h-[52px] items-center px-4 text-sm font-semibold">
               {t(displayTop?.meta.title || displayTop?.name || '')}
             </div>
             <ScrollArea className="flex-1">

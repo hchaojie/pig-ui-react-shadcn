@@ -178,7 +178,7 @@ export function TagsView() {
     <div
       data-slot="tags-view"
       className={cn(
-        'flex h-9 shrink-0 items-end gap-1 overflow-x-auto border-b border-border bg-card px-2 no-scrollbar',
+        'flex h-9 shrink-0 items-end gap-1 overflow-x-auto border-b border-border/60 bg-background/80 px-3 no-scrollbar',
         themeConfig.tagsStyle
       )}
     >
