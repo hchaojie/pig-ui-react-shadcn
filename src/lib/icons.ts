@@ -243,7 +243,12 @@ export function getDefaultMenuIcon(routePath?: string, title?: string): string {
   if (hint.includes('monitor') || hint.includes('监控') || hint.includes('sentinel') || hint.includes('nacos')) return 'ele-Monitor';
   if (hint.includes('datasource') || hint.includes('dsconf') || hint.includes('数据源')) return 'ele-Coin';
   if (hint.includes('table') || hint.includes('表')) return 'ele-Grid';
-  if (hint.includes('/gen') || hint.includes('代码') || hint.includes('生成')) return 'ele-Cpu';
+  if (hint.includes('/gen') || hint.includes('代码') || hint.includes('生成') || hint.includes('开发')) return 'ele-Cpu';
+  if (hint.includes('车间') || hint.includes('工厂') || hint.includes('建模') || hint.includes('factory') || hint.includes('workshop')) return 'ele-Layers';
+  if (hint.includes('生产') || hint.includes('制造') || hint.includes('执行') || hint.includes('mes')) return 'ele-Monitor';
+  if (hint.includes('质量') || hint.includes('质检') || hint.includes('检验') || hint.includes('quality')) return 'ele-CircleCheck';
+  if (hint.includes('物料') || hint.includes('库存') || hint.includes('仓储') || hint.includes('material') || hint.includes('wms')) return 'ele-Box';
+  if (hint.includes('设备') || hint.includes('维护') || hint.includes('保养') || hint.includes('equipment')) return 'ele-Platform';
   if (hint.includes('/tools') || hint.includes('daemon') || hint.includes('运维') || hint.includes('工具')) return 'ele-Tools';
   if (hint.includes('/admin') || hint.includes('权限') || hint.includes('系统')) return 'ele-Lock';
   if (hint.includes('http') || hint.includes('iframe')) return 'ele-Link';

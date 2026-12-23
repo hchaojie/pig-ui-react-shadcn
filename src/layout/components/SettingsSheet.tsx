@@ -86,7 +86,9 @@ export function SettingsSheet() {
                     )}
                   >
                     <div className="flex h-7 w-full overflow-hidden rounded border border-border/70 bg-background">
-                      {item.value === 'columns' && <div className="w-2 bg-slate-700" />}
+                      {item.value === 'columns' && (
+                        <div className="w-2 border-r border-border/70 bg-primary/15" />
+                      )}
                       {item.value !== 'transverse' && <div className="w-4 bg-muted" />}
                       <div className="flex flex-1 flex-col">
                         <div className="h-2 bg-primary/70" />

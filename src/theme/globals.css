@@ -83,8 +83,8 @@
   --next-bg-menuBar-light-1: #ffffff;
   --next-bg-menuBarColor: #475569;
   --next-bg-menuBarActiveColor: #eff6ff;
-  --next-bg-columnsMenuBar: #545c64;
-  --next-bg-columnsMenuBarColor: #e6e6e6;
+  --next-bg-columnsMenuBar: #f4f6f8;
+  --next-bg-columnsMenuBarColor: #475569;
 }
 
 .dark,

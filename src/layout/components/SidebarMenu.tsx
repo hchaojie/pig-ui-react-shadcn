@@ -62,7 +62,7 @@ export function SidebarMenu({ routes, collapsed = false, onNavigate }: SidebarMe
                   />
                 }
               >
-                <AppIcon name={node.meta.icon} />
+                <AppIcon name={node.meta.icon} routePath={node.path} title={title} />
               </TooltipTrigger>
               <TooltipContent side="right">{title}</TooltipContent>
             </Tooltip>
@@ -124,7 +124,7 @@ export function SidebarMenu({ routes, collapsed = false, onNavigate }: SidebarMe
                 />
               }
             >
-              <AppIcon name={node.meta.icon} />
+              <AppIcon name={node.meta.icon} routePath={node.path} title={title} />
             </TooltipTrigger>
             <TooltipContent side="right">{title}</TooltipContent>
           </Tooltip>
