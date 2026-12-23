@@ -73,7 +73,7 @@ export function CommandSearch({ open, onOpenChange }: CommandSearchProps) {
                 value={`${title} ${route.path}`}
                 onSelect={() => runAndClose(() => navigate(route.path))}
               >
-                <AppIcon name={route.meta.icon} className="text-muted-foreground" />
+                <AppIcon name={route.meta.icon} routePath={route.path} title={title} className="text-muted-foreground" />
                 <span>{title}</span>
                 <CommandShortcut>{route.path}</CommandShortcut>
               </CommandItem>

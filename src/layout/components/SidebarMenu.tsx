@@ -82,6 +82,8 @@ export function SidebarMenu({ routes, collapsed = false, onNavigate }: SidebarMe
             >
               <AppIcon
                 name={node.meta.icon}
+                routePath={node.path}
+                title={title}
                 className={cn(
                   'size-4 shrink-0',
                   isAncestorActive ? 'text-sidebar-foreground' : 'text-sidebar-foreground/65'
@@ -142,15 +144,16 @@ export function SidebarMenu({ routes, collapsed = false, onNavigate }: SidebarMe
               : 'text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground'
           )}
         >
-          {depth === 0 && (
-            <AppIcon
-              name={node.meta.icon}
-              className={cn(
-                'size-4 shrink-0',
-                isActive ? 'text-sidebar-accent-foreground' : 'text-sidebar-foreground/65'
-              )}
-            />
-          )}
+          <AppIcon
+            name={node.meta.icon}
+            routePath={node.path}
+            title={title}
+            className={cn(
+              'shrink-0',
+              depth === 0 ? 'size-4' : 'size-3.5',
+              isActive ? 'text-sidebar-accent-foreground' : 'text-sidebar-foreground/65'
+            )}
+          />
           <span className="truncate">{title}</span>
         </button>
       );

@@ -176,7 +176,7 @@ export function Header({ isMobile, inset = false, onOpenMobileDrawer, onOpenComm
                         />
                       }
                     >
-                      <AppIcon name={route.meta.icon} className="size-3.5" />
+                      <AppIcon name={route.meta.icon} routePath={route.path} title={title} className="size-3.5" />
                       {title}
                     </DropdownMenuTrigger>
                     <DropdownMenuContent>
@@ -185,7 +185,11 @@ export function Header({ isMobile, inset = false, onOpenMobileDrawer, onOpenComm
                           key={child.path}
                           onClick={() => navigate(child.path)}
                         >
-                          <AppIcon name={child.meta.icon} />
+                          <AppIcon
+                            name={child.meta.icon}
+                            routePath={child.path}
+                            title={t(child.meta.title || child.name)}
+                          />
                           {t(child.meta.title || child.name)}
                         </DropdownMenuItem>
                       ))}
@@ -202,7 +206,7 @@ export function Header({ isMobile, inset = false, onOpenMobileDrawer, onOpenComm
                   className={cn('gap-1.5', isSelected && 'text-primary')}
                   onClick={() => navigate(route.children?.[0]?.path ?? route.path)}
                 >
-                  <AppIcon name={route.meta.icon} className="size-3.5" />
+                  <AppIcon name={route.meta.icon} routePath={route.path} title={title} className="size-3.5" />
                   {title}
                 </Button>
               );

@@ -1,3 +1,4 @@
+import { getDefaultMenuIcon } from '@/lib/icons';
 import type { AppRouteRecord, RawBackendRoute } from '@/types/route';
 import { Session, STORAGE_KEYS } from '@/utils/storage';
 
@@ -42,6 +43,10 @@ export function transformBackendRoutes(
     const meta = { ...(item.meta ?? {}) };
     let path = item.path;
     let viewKey: string | undefined;
+
+    if (!meta.icon || meta.icon.trim() === '' || meta.icon.trim() === '#') {
+      meta.icon = getDefaultMenuIcon(path, meta.title || item.name);
+    }
 
     if (path.startsWith('http://') || path.startsWith('https://')) {
       const originUrl = path;

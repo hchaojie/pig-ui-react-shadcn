@@ -64,7 +64,7 @@ export function ColumnsAside() {
                     isSelected && 'bg-primary text-primary-foreground'
                   )}
                 >
-                  <AppIcon name={route.meta.icon} className="size-4" />
+                  <AppIcon name={route.meta.icon} routePath={route.path} title={title} className="size-4" />
                   <span className="w-full truncate text-center">{title}</span>
                 </button>
               );

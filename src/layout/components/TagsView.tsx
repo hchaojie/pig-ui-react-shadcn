@@ -76,7 +76,7 @@ function SortableTabItem({
           />
         }
       >
-        {showIcon && <AppIcon name={tab.meta.icon} className="size-3.5" />}
+        {showIcon && <AppIcon name={tab.meta.icon} routePath={tab.path} className="size-3.5" />}
         <span>{t(tab.meta.title || tab.name)}</span>
         {dirty && <span className="size-1.5 rounded-full bg-amber-500" title="未保存更改" />}
         {!tab.meta.isAffix && (
