@@ -31,10 +31,11 @@ const LAYOUT_MODES: Array<{ value: LayoutMode; labelKey: string }> = [
   { value: 'columns', labelKey: 'layout.columns' },
 ];
 
-const TAGS_STYLES: Array<{ value: TagsStyle; label: string }> = [
-  { value: 'tags-style-five', label: '风格 5 (圆弧)' },
-  { value: 'tags-style-one', label: '风格 1 (胶囊)' },
-  { value: 'tags-style-four', label: '风格 4 (下划线)' },
+const TAGS_STYLES: Array<{ value: TagsStyle; labelKey: string }> = [
+  { value: 'tags-style-five', labelKey: 'settings.tagsStyleFive' },
+  { value: 'tags-style-one', labelKey: 'settings.tagsStyleOne' },
+  { value: 'tags-style-four', labelKey: 'settings.tagsStyleFour' },
+  { value: 'tags-style-folder', labelKey: 'settings.tagsStyleFolder' },
 ];
 
 export function SettingsSheet() {
@@ -170,6 +171,7 @@ export function SettingsSheet() {
                 { key: 'isShowLogo', label: t('settings.showLogo') },
                 { key: 'isBreadcrumb', label: t('settings.showBreadcrumb') },
                 { key: 'isTagsview', label: t('settings.showTagsView') },
+                { key: 'isTagsviewIcon', label: t('settings.showTagsViewIcon') },
                 { key: 'isShareTagsView', label: t('settings.shareTagsView') },
                 { key: 'isWartermark', label: t('settings.watermark') },
                 { key: 'isGrayscale', label: t('settings.grayscale') },
@@ -204,7 +206,7 @@ export function SettingsSheet() {
                     className="justify-start"
                     onClick={() => setThemeConfig({ tagsStyle: style.value })}
                   >
-                    {style.label}
+                    {t(style.labelKey)}
                   </Button>
                 ))}
               </div>

@@ -11,7 +11,11 @@ import {
 import { Local, STORAGE_KEYS } from '@/utils/storage';
 
 export type LayoutMode = 'defaults' | 'classic' | 'transverse' | 'columns';
-export type TagsStyle = 'tags-style-one' | 'tags-style-four' | 'tags-style-five';
+export type TagsStyle =
+  | 'tags-style-one'
+  | 'tags-style-four'
+  | 'tags-style-five'
+  | 'tags-style-folder';
 export type PageAnimation = 'slide-right' | 'slide-left' | 'opacitys';
 export type ColumnsAsideStyle = 'columns-round' | 'columns-card';
 export type ColumnsAsideLayout = 'columns-horizontal' | 'columns-vertical';
