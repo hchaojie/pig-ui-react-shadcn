@@ -53,14 +53,25 @@ describe('TagsView folder tab style', () => {
 
     const tagsView = container.querySelector('[data-slot="tags-view"]');
     expect(tagsView).toHaveClass('tags-style-folder');
-    expect(container.querySelector('[data-slot="folder-tabs-baseline"]')).toBeInTheDocument();
+    expect(tagsView).toHaveClass('h-11');
+
+    const track = container.querySelector('[data-slot="folder-tabs-track"]');
+    expect(track).toBeInTheDocument();
+    expect(track).not.toHaveClass('px-3');
+    expect(track).not.toHaveClass('pl-3');
+
+    const baseline = container.querySelector('[data-slot="folder-tabs-baseline"]');
+    expect(baseline).toBeInTheDocument();
+    expect(baseline).toHaveClass('bg-border');
 
     const shells = container.querySelectorAll('[data-slot="folder-tab-shell"]');
     expect(shells).toHaveLength(3);
+    expect(container.querySelectorAll('linearGradient stop[stop-color="currentColor"]').length).toBeGreaterThan(0);
 
     const tabItems = container.querySelectorAll<HTMLElement>('.folder-tab-item');
     expect(tabItems).toHaveLength(3);
     expect(tabItems[0]).toHaveClass('tag-item-active');
+    expect(tabItems[0]).toHaveClass('h-9');
     expect(tabItems[0].style.zIndex).toBe('700');
     expect(tabItems[1].style.zIndex).toBe('499');
     expect(tabItems[2].style.zIndex).toBe('498');

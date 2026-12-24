@@ -35,8 +35,14 @@ interface FolderTabShellProps {
 }
 
 function FolderTabShell({ active, isFirst, isLast, nextIsActive }: FolderTabShellProps) {
-  const dividerId = useId();
+  const rawId = useId();
+  const dividerId = `folder-sep-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const showInactiveDivider = !active && !isLast && !nextIsActive;
+
+  const inactiveFillClass =
+    'fill-muted transition-colors duration-150 group-hover:fill-accent dark:fill-secondary dark:group-hover:fill-accent';
+  const inactiveBgClass =
+    'bg-muted transition-colors duration-150 group-hover:bg-accent dark:bg-secondary dark:group-hover:bg-accent';
 
   return (
     <span
@@ -44,56 +50,56 @@ function FolderTabShell({ active, isFirst, isLast, nextIsActive }: FolderTabShel
       data-slot="folder-tab-shell"
       className="pointer-events-none absolute inset-0 flex select-none"
     >
-      {/* Left wing / rounded start cap */}
+      {/* Left wing / flush top-left rounded cap */}
       {isFirst ? (
         <svg
-          width="18"
-          height="34"
-          viewBox="0 0 18 34"
+          width="14"
+          height="36"
+          viewBox="0 0 14 36"
           fill="none"
-          className="h-full w-[18px] shrink-0 overflow-visible"
+          className="h-full w-[14px] shrink-0 overflow-visible"
         >
           {active ? (
             <>
               <path
-                d="M 0 34 L 0 33.5 C 3.5 33.5 4.5 31.5 4.5 28 L 4.5 13.5 C 4.5 6.3 10.3 0.5 17.5 0.5 L 18 0.5 L 18 34 Z"
-                fill="var(--tab-fill)"
+                d="M 0 36 L 0 14.5 C 0 6.8 6.3 0.5 14 0.5 L 14 36 Z"
+                className="fill-background"
               />
               <path
-                d="M 0 33.5 C 3.5 33.5 4.5 31.5 4.5 28 L 4.5 13.5 C 4.5 6.3 10.3 0.5 17.5 0.5 L 18 0.5"
-                stroke="var(--folder-tab-border)"
+                d="M 0.25 14.5 C 0.25 6.8 6.3 0.5 14 0.5"
+                className="stroke-border"
                 strokeWidth="1"
               />
             </>
           ) : (
             <path
-              d="M 4.5 34 L 4.5 13.5 C 4.5 6.3 10.3 0 17.5 0 L 18 0 L 18 34 Z"
-              fill="var(--tab-fill)"
+              d="M 0 36 L 0 14 C 0 6.3 6.3 0 14 0 L 14 36 Z"
+              className={inactiveFillClass}
             />
           )}
         </svg>
       ) : (
         <svg
           width="28"
-          height="34"
-          viewBox="0 0 28 34"
+          height="36"
+          viewBox="0 0 28 36"
           fill="none"
           className="h-full w-7 shrink-0 overflow-visible"
         >
           {active ? (
             <>
               <path
-                d="M 0 34 L 0 33.5 L 0.5 33.5 C 14 33.5 15.5 0.5 28 0.5 L 28 34 Z"
-                fill="var(--tab-fill)"
+                d="M 0 36 L 0 35.5 L 0.5 35.5 C 13.5 35.5 15 0.5 28 0.5 L 28 36 Z"
+                className="fill-background"
               />
               <path
-                d="M 0 33.5 L 0.5 33.5 C 14 33.5 15.5 0.5 28 0.5"
-                stroke="var(--folder-tab-border)"
+                d="M 0 35.5 L 0.5 35.5 C 13.5 35.5 15 0.5 28 0.5"
+                className="stroke-border"
                 strokeWidth="1"
               />
             </>
           ) : (
-            <path d="M 0 0 L 28 0 L 28 34 L 0 34 Z" fill="var(--tab-fill)" />
+            <path d="M 0 0 L 28 0 L 28 36 L 0 36 Z" className={inactiveFillClass} />
           )}
         </svg>
       )}
@@ -101,51 +107,51 @@ function FolderTabShell({ active, isFirst, isLast, nextIsActive }: FolderTabShel
       {/* Fluid center body */}
       <span
         className={cn(
-          '-mx-[0.5px] h-full flex-1 bg-[var(--tab-fill)] transition-colors duration-150',
-          active && 'border-t border-[var(--folder-tab-border)]'
+          '-mx-[0.5px] h-full flex-1',
+          active ? 'border-t border-border bg-background' : inactiveBgClass
         )}
       />
 
       {/* Right S-curve wing */}
       <svg
         width="28"
-        height="34"
-        viewBox="0 0 28 34"
+        height="36"
+        viewBox="0 0 28 36"
         fill="none"
-        className="h-full w-7 shrink-0 overflow-visible"
+        className="h-full w-7 shrink-0 overflow-visible text-border"
       >
         {showInactiveDivider && (
           <defs>
             <linearGradient id={dividerId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--folder-tab-border)" stopOpacity="0" />
-              <stop offset="25%" stopColor="var(--folder-tab-border)" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="var(--folder-tab-border)" stopOpacity="0.95" />
+              <stop offset="0%" stopColor="currentColor" stopOpacity="0" />
+              <stop offset="35%" stopColor="currentColor" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="currentColor" stopOpacity="0.85" />
             </linearGradient>
           </defs>
         )}
         {active ? (
           <>
             <path
-              d="M 0 0.5 C 12.5 0.5 14 33.5 27.5 33.5 L 28 33.5 L 28 34 L 0 34 Z"
-              fill="var(--tab-fill)"
+              d="M 0 0.5 C 13 0.5 14.5 35.5 27.5 35.5 L 28 35.5 L 28 36 L 0 36 Z"
+              className="fill-background"
             />
             <path
-              d="M 0 0.5 C 12.5 0.5 14 33.5 27.5 33.5 L 28 33.5"
-              stroke="var(--folder-tab-border)"
+              d="M 0 0.5 C 13 0.5 14.5 35.5 27.5 35.5 L 28 35.5"
+              className="stroke-border"
               strokeWidth="1"
             />
           </>
         ) : nextIsActive ? (
-          <path d="M 0 0 L 28 0 L 28 34 L 0 34 Z" fill="var(--tab-fill)" />
+          <path d="M 0 0 L 28 0 L 28 36 L 0 36 Z" className={inactiveFillClass} />
         ) : (
           <>
             <path
-              d="M 0 0 C 12.5 0 14 33.5 27.5 33.5 L 28 33.5 L 28 34 L 0 34 Z"
-              fill="var(--tab-fill)"
+              d="M 0 0 C 13 0 14.5 35.5 27.5 35.5 L 28 35.5 L 28 36 L 0 36 Z"
+              className={inactiveFillClass}
             />
             {showInactiveDivider && (
               <path
-                d="M 0 0.5 C 12.5 0.5 14 33.5 27.5 33.5"
+                d="M 4 2 C 13.5 5 15 34 26.5 35"
                 stroke={`url(#${dividerId})`}
                 strokeWidth="1"
               />
@@ -216,9 +222,9 @@ function SortableTabItem({
             className={cn(
               isFolderStyle
                 ? cn(
-                    'folder-tab-item group relative inline-flex h-[34px] shrink-0 cursor-pointer items-center text-[13px] font-medium whitespace-nowrap text-muted-foreground transition-colors duration-150 hover:text-foreground',
+                    'folder-tab-item group relative inline-flex h-9 shrink-0 cursor-pointer items-center text-[13px] font-medium whitespace-nowrap text-muted-foreground transition-colors duration-150 hover:text-foreground',
                     !isFirst && '-ml-7',
-                    active && 'tag-item-active text-primary hover:text-primary',
+                    active && 'tag-item-active font-semibold text-primary hover:text-primary',
                     isDragging && 'opacity-75'
                   )
                 : cn(
@@ -241,7 +247,7 @@ function SortableTabItem({
             <span
               className={cn(
                 'relative z-10 inline-flex items-center gap-1.5',
-                isFirst ? 'pl-5 pr-7' : 'pl-7 pr-7'
+                isFirst ? 'pl-4 pr-7' : 'pl-7 pr-7'
               )}
             >
               {showIcon && (
@@ -401,18 +407,18 @@ export function TagsView() {
       data-slot="tags-view"
       className={cn(
         isFolderStyle
-          ? 'flex h-10 shrink-0 items-end overflow-x-auto bg-background pt-1.5 no-scrollbar'
+          ? 'flex h-11 shrink-0 items-end overflow-x-auto bg-background pt-2 no-scrollbar'
           : 'flex h-9 shrink-0 items-end gap-1 overflow-x-auto border-b border-border/60 bg-background/80 px-3 no-scrollbar',
         themeConfig.tagsStyle
       )}
     >
       {isFolderStyle ? (
-        <div className="relative flex min-w-full items-end px-3">
+        <div data-slot="folder-tabs-track" className="relative flex min-w-full items-end pr-3">
           {tabsContent}
           <span
             aria-hidden="true"
             data-slot="folder-tabs-baseline"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-[600] h-px bg-[var(--folder-tab-border)]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-[600] h-px bg-border"
           />
         </div>
       ) : (

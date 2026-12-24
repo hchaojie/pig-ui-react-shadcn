@@ -381,30 +381,6 @@
   background-color: transparent;
 }
 
-.tags-style-folder {
-  --folder-tab-bg: color-mix(in oklch, var(--muted) 84%, var(--border) 16%);
-  --folder-tab-bg-hover: color-mix(in oklch, var(--muted) 68%, var(--border) 32%);
-  --folder-tab-active-bg: var(--background);
-  --folder-tab-border: var(--border);
-}
-
-.dark .tags-style-folder,
-[data-theme='dark'] .tags-style-folder {
-  --folder-tab-bg: color-mix(in oklch, var(--secondary) 72%, var(--background));
-  --folder-tab-bg-hover: color-mix(in oklch, var(--secondary) 92%, var(--background));
-  --folder-tab-active-bg: var(--background);
-  --folder-tab-border: var(--border);
-}
-
-.tags-style-folder .folder-tab-item {
-  --tab-fill: var(--folder-tab-bg);
-}
-
-.tags-style-folder .folder-tab-item:not(.tag-item-active):hover {
-  --tab-fill: var(--folder-tab-bg-hover);
-}
-
-.tags-style-folder .folder-tab-item.tag-item-active {
-  --tab-fill: var(--folder-tab-active-bg);
+.tags-style-folder .tag-item-active {
   color: var(--primary);
 }
